@@ -1,16 +1,15 @@
 from django.dispatch import receiver
-from django_tenants.signals import schema_migrated
+from django_tenants.signals import post_schema_sync
+from django_tenants.utils import get_public_schema_name
 
-from shared.competency.services import inject_default_competencies
-from shared.assessment.services import inject_default_assessments
+from public_assessment.tasks import sync_published_assessments_to_tenant
+from public_competency.tasks import sync_published_competencies_to_tenant
 
 
-@receiver(schema_migrated)
-def setup_tenant(sender, schema_name, **kwargs):
+@receiver(post_schema_sync)
+def bootstrap_published_master_data(sender, tenant, **kwargs):
+    if tenant.schema_name == get_public_schema_name():
+        return
 
-    from clients.models import Client
-
-    tenant = Client.objects.get(schema_name=schema_name)
-
-    inject_default_competencies(tenant)
-    inject_default_assessments(tenant)
+    sync_published_assessments_to_tenant(tenant.schema_name)
+    sync_published_competencies_to_tenant(tenant.schema_name)

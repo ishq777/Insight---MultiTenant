@@ -39,8 +39,12 @@ SHARED_APPS = [
     'admin_apps.admin_dashboard',
     'admin_apps.industry',
 
+    # Keep legacy shared apps installed for historical migration graph compatibility.
     'shared.assessment',
     'shared.competency',
+
+    'public_assessment',
+    'public_competency',
 
 
     #django
@@ -55,6 +59,8 @@ SHARED_APPS = [
 
 
 TENANT_APPS = [
+    'tenant_assessment',
+    'tenant_competency',
 
     'tenants.questionnaire',
     'tenants.questions',
@@ -62,9 +68,6 @@ TENANT_APPS = [
     'tenants.survey',
     'tenants.response_group',
     'tenants.response_type',
-
-    'shared.assessment',
-    'shared.competency',
 
 
     'import_export',
@@ -194,7 +197,7 @@ REST_FRAMEWORK = {
 
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=20),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
     "ROTATE_REFRESH_TOKENS": False,
     "BLACKLIST_AFTER_ROTATION": False,
@@ -232,11 +235,11 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:9000",
 ]
 
-ALLOWED_HOSTS = ['public.localhost', 'tenant.localhost', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['.localhost', 'localhost', '127.0.0.1']
 
 DATABASE_ROUTERS = (
     'django_tenants.routers.TenantSyncRouter',
 )
 
 
-SHOW_PUBLIC_IF_NO_TENANT_FOUND = True
+SHOW_PUBLIC_IF_NO_TENANT_FOUND = False

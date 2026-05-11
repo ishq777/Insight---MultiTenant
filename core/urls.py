@@ -41,8 +41,8 @@ urlpatterns = [
     path("api/response_type/", include("tenants.response_type.urls")),
 
 
-    path("api/assessments/", include("shared.assessment.urls")),
-    path("api/competencies/", include("shared.competency.urls")),
+    path("api/assessments/", include("tenant_assessment.urls")),
+    path("api/competencies/", include("tenant_competency.urls")),
 
 
 

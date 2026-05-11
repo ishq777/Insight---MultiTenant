@@ -19,3 +19,11 @@ class IsTenant(BasePermission):
             request.user.is_authenticated
             and request.user.is_tenant
         )
+
+
+class IsPlatformAdmin(IsAdmin):
+    pass
+
+
+class IsTenantAdmin(IsTenant):
+    pass

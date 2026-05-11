@@ -1,6 +1,6 @@
 from django.db import models
 from core.models import BaseModel
-from shared.competency.models import Competency
+from tenant_competency.models import TenantCompetency
 from django.core.exceptions import ValidationError
 
 
@@ -11,7 +11,11 @@ class Question(BaseModel):
         ("TEXT", "Text"),
     )
 
-    competency = models.ForeignKey(Competency,on_delete=models.CASCADE, related_name="questions")
+    competency = models.ForeignKey(
+        TenantCompetency,
+        on_delete=models.CASCADE,
+        related_name="questions",
+    )
 
 
     input_type = models.CharField(max_length=10,choices=INPUT_TYPES)

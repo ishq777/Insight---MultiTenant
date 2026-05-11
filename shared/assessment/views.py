@@ -1,22 +1,15 @@
+from django.shortcuts import get_object_or_404
+from django_tenants.utils import get_public_schema_name, schema_context
+from rest_framework import viewsets
+from rest_framework.viewsets import ReadOnlyModelViewSet
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+
+from accounts.permissions import IsAdmin, IsTenant
+
 from .models import Assessment
 from .serializers import AssessmentSerializer
-from rest_framework import viewsets
-from django.contrib.auth import get_user_model
-from rest_framework.permissions import BasePermission, IsAuthenticated
 
-
-
-User = get_user_model()
-
-
-
-class IsAdmin(BasePermission):
-    def has_permission(self, request, view):
-        return request.user and request.user.is_authenticated and request.user.is_admin
-
-class IsTenant(BasePermission):
-    def has_permission(self, request, view):
-        return request.user and request.user.is_authenticated and request.user.is_admin 
 
 
 class AdminAssessmentViewSet(viewsets.ModelViewSet):
@@ -29,10 +22,21 @@ class AdminAssessmentViewSet(viewsets.ModelViewSet):
 
 
 
-class TenantAssessmentViewSet(viewsets.ModelViewSet):
+class TenantAssessmentViewSet(ReadOnlyModelViewSet):
 
+    serializer_class = AssessmentSerializer
     permission_classes = [IsAuthenticated, IsTenant]
 
-    queryset = Assessment.objects.all()
-    
-    serializer_class = AssessmentSerializer
+    def list(self, request, *args, **kwargs):
+
+        with schema_context(get_public_schema_name()):
+            queryset = list(
+                Assessment.objects.all().order_by("title")
+            )
+
+            serializer = self.get_serializer(
+                queryset,
+                many=True
+            )
+
+        return Response(serializer.data)

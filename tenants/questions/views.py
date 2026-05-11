@@ -1,33 +1,27 @@
 from django.shortcuts import render
 from .models import Question
-from shared.competency.models import Competency
+from tenant_competency.models import TenantCompetency
 from .serializers import QuestionSerializer
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from django.contrib.auth import get_user_model
-from rest_framework.permissions import BasePermission
 from rest_framework.exceptions import NotFound
 from rest_framework.permissions import IsAuthenticated
+from accounts.permissions import IsTenantAdmin
 
 
 
 User = get_user_model()
 
-class IsTenant(BasePermission):
-    def has_permission(self, request, view):
-        return request.user and request.user.is_authenticated and request.user.is_tenant
-
-
-
 class QuestionCreateView(APIView):
 
-    permission_classes = [IsAuthenticated, IsTenant]
+    permission_classes = [IsAuthenticated, IsTenantAdmin]
 
     def get_competency(self, pk):
         try:
-            return Competency.objects.get(pk=pk)
-        except Competency.DoesNotExist:
+            return TenantCompetency.objects.get(pk=pk)
+        except TenantCompetency.DoesNotExist:
             raise NotFound("Competency not found")
 
     def post(self, request, pk):
@@ -54,12 +48,12 @@ class QuestionCreateView(APIView):
 
 class QuestionView(APIView):
 
-    permission_classes = [IsAuthenticated, IsTenant]
+    permission_classes = [IsAuthenticated, IsTenantAdmin]
 
     def get_competency(self, pk):
         try:
-            return Competency.objects.get(pk=pk)
-        except Competency.DoesNotExist:
+            return TenantCompetency.objects.get(pk=pk)
+        except TenantCompetency.DoesNotExist:
             raise NotFound("Competency not found")
 
     def get(self, request, pk):
@@ -84,7 +78,7 @@ class QuestionView(APIView):
 
 class QuestionModifyView(APIView):
 
-    permission_classes = [IsAuthenticated, IsTenant]
+    permission_classes = [IsAuthenticated, IsTenantAdmin]
 
     def get_object(self, pk, question_id):
 

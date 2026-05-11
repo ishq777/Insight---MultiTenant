@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from shared.competency.models import Competency
+from tenant_competency.models import TenantCompetency
 from .models import Questionnaire
 from tenants.questions.models import Question 
 
@@ -9,7 +9,7 @@ from tenants.questions.models import Question
 class CreateQuestionnaireSerializer(serializers.ModelSerializer):
 
     competencies = serializers.PrimaryKeyRelatedField(
-        queryset=Competency.objects.all(),
+        queryset=TenantCompetency.objects.all(),
         many=True
     )
 
