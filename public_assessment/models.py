@@ -14,7 +14,7 @@ class PublicAssessment(BaseModel):
     )
     version = models.PositiveIntegerField(default=1)
     title = models.CharField(max_length=60)
-    is_published = models.BooleanField(default=False)
+    is_published = models.BooleanField(default=True)
 
     class Meta:
         ordering = ["title"]

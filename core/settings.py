@@ -39,10 +39,6 @@ SHARED_APPS = [
     'admin_apps.admin_dashboard',
     'admin_apps.industry',
 
-    # Keep legacy shared apps installed for historical migration graph compatibility.
-    'shared.assessment',
-    'shared.competency',
-
     'public_assessment',
     'public_competency',
 

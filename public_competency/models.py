@@ -15,7 +15,7 @@ class PublicCompetency(BaseModel):
     version = models.PositiveIntegerField(default=1)
     title = models.CharField(max_length=255)
     description = models.CharField(max_length=255)
-    is_published = models.BooleanField(default=False)
+    is_published = models.BooleanField(default=True)
 
     class Meta:
         ordering = ["title"]
